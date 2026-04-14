@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — KASUPDA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #1a7a6e;
+      --teal-dark: #0f5a50;
+      --teal-deeper: #084840;
+      --teal-light: #e8f5f3;
+      --teal-mid: #2a9d8f;
+      --accent: #c9a84c;
+      --accent-light: #f5ead8;
+      --white: #ffffff;
+      --off-white: #f9fafb;
+      --text-dark: #0d1f1d;
+      --text-mid: #3a5a55;
+      --text-light: #7a9e99;
+      --border: rgba(26, 122, 110, 0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--teal-deeper);
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      padding: 8px 0;
+      text-align: center;
+    }
+    .topbar a { color: var(--accent); text-decoration: none; }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-contacts { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .topbar-icon { margin-right: 5px; }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 20px rgba(15,90,80,0.07);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 52px; width: auto; }
+    .nav-logo-text { display: flex; flex-direction: column; }
+    .nav-logo-text span:first-child {
+      font-size: 18px; font-weight: 700;
+      color: var(--teal-dark); letter-spacing: 0.5px; line-height: 1.1;
+    }
+    .nav-logo-text span:last-child {
+      font-size: 10px; color: var(--text-light);
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .nav-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--text-mid); font-size: 14px; font-weight: 500;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--teal); }
+    .nav-back span { font-size: 18px; }
+
+    /* ── PAGE WRAPPER ── */
+    .auth-page {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      background: linear-gradient(135deg, var(--teal-light) 0%, #f0faf8 40%, var(--off-white) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-page::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: rgba(26,122,110,0.07);
+      pointer-events: none;
+    }
+    .auth-page::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.07);
+      pointer-events: none;
+    }
+
+    /* ── AUTH CARD ── */
+    .auth-card {
+      background: var(--white);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 80px rgba(15,90,80,0.12);
+      padding: 44px 40px;
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 2;
+      animation: slideUp 0.45s ease both;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .auth-logo-row {
+      display: flex; flex-direction: column; align-items: center;
+      margin-bottom: 28px;
+    }
+    .auth-logo-img {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--teal-light);
+      border: 2px solid rgba(26,122,110,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 700; color: var(--teal-dark);
+      text-align: center; line-height: 1.3;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .auth-logo-img img { width: 100%; height: 100%; object-fit: contain; }
+    .auth-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 800;
+      color: var(--text-dark); margin-bottom: 4px;
+      text-align: center;
+    }
+    .auth-sub { font-size: 14px; color: var(--text-light); text-align: center; }
+
+    /* divider */
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 20px 0 24px;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: rgba(26,122,110,0.15);
+    }
+    .divider span { font-size: 13px; color: var(--text-light); white-space: nowrap; }
+
+    /* form elements */
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 12px; font-weight: 600;
+      color: var(--text-mid); margin-bottom: 7px; letter-spacing: 0.3px;
+    }
+    .input-wrap { position: relative; }
+    .form-group input {
+      width: 100%; padding: 12px 48px 12px 16px;
+      border: 1.5px solid #dce8e6;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; color: var(--text-dark);
+      background: var(--off-white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      appearance: none;
+    }
+    .form-group input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(26,122,110,0.12);
+      background: var(--white);
+    }
+    .form-group input.error { border-color: #e24b4a; }
+    .form-group input.error:focus { box-shadow: 0 0 0 3px rgba(226,75,74,0.12); }
+
+    .input-action {
+      position: absolute; right: 14px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      font-size: 13px; font-weight: 600;
+      color: var(--teal); padding: 0; line-height: 1;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .input-action.eye { color: var(--text-light); font-size: 17px; }
+    .input-action.eye:hover { color: var(--teal); }
+
+    .field-error {
+      font-size: 11.5px; color: #e24b4a;
+      margin-top: 5px; display: none;
+    }
+    .field-error.visible { display: block; }
+
+    .forgot-link {
+      font-size: 13px; color: var(--teal);
+      font-weight: 500; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+    .forgot-link:hover { color: var(--teal-dark); text-decoration: underline; }
+
+    .btn-submit {
+      width: 100%; padding: 15px;
+      background: var(--teal); color: var(--white);
+      border: none; border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; font-weight: 600;
+      cursor: pointer; letter-spacing: 0.3px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(26,122,110,0.25);
+    }
+    .btn-submit:hover:not(:disabled) {
+      background: var(--teal-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(26,122,110,0.3);
+    }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .success-banner {
+      background: var(--teal-light); border: 1px solid rgba(26,122,110,0.25);
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 13px; color: var(--teal-dark); font-weight: 500;
+      text-align: center; margin-top: 14px; display: none;
+    }
+    .success-banner.visible { display: block; }
+
+    .switch-row {
+      text-align: center; font-size: 14px;
+      color: var(--text-mid); margin-top: 20px;
+    }
+    .switch-link {
+      color: var(--teal); font-weight: 600;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .switch-link:hover { color: var(--teal-dark); text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      font-size: 13px;
+      padding: 20px 24px;
+    }
+    .footer-social {
+      display: flex; justify-content: center; gap: 10px; margin-top: 10px;
+    }
+    .social-btn {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      transition: background 0.2s;
+    }
+    .social-btn:hover { background: var(--teal); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 520px) {
+      .auth-card { padding: 32px 24px; }
+      .auth-title { font-size: 24px; }
+      .topbar-inner { flex-direction: column; gap: 4px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-contacts">
+        <span><span class="topbar-icon">📞</span>+234 (0) 803 560 7631, +234 (0) 907 086 5868</span>
+        <span><span class="topbar-icon">✉️</span><a href="mailto:support@osoftpay.net">support@osoftpay.net</a></span>
+      </div>
+      <span>Payment Portal Linked to KADIRS Central Billing System</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="KAPSUDA-LOGO.jpg" alt="KASUPDA Logo" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+          <span>KASUPDA</span>
+          <span>Kaduna State Urban Planning &amp; Dev Agency</span>
+        </div>
+      </a>
+      <a href="index.html" class="nav-back"><span>←</span> Back to Home</a>
+    </div>
+  </nav>
+
+  <!-- AUTH PAGE -->
+  <main class="auth-page">
+    <div class="auth-card">
+
+      <div class="auth-logo-row">
+        <div class="auth-logo-img">
+          <img src="KAPSUDA-LOGO.jpg" alt="KASUPDA" onerror="this.parentElement.innerHTML='KADIRS<br>Tax For<br>Service'">
+        </div>
+        <h1 class="auth-title">Welcome back.</h1>
+        <p class="auth-sub">KASUPDA Admin Portal</p>
+      </div>
+
+      <div class="divider"><span>Sign in with your local email</span></div>
+
+      <form id="loginForm" novalidate>
+
+        <div class="form-group">
+          <label for="login-email">Your email *</label>
+          <div class="input-wrap">
+            <input type="email" id="login-email" name="email"
+              placeholder="admin@kasupda.gov.ng" autocomplete="email">
+            <button type="button" class="input-action" onclick="clearField('login-email')">Edit</button>
+          </div>
+          <span class="field-error" id="login-email-err">Please enter a valid email address.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="login-pass">Password *</label>
+          <div class="input-wrap">
+            <input type="password" id="login-pass" name="password"
+              placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" class="input-action eye" onclick="togglePassword('login-pass', this)"
+              aria-label="Show password">👁</button>
+          </div>
+          <span class="field-error" id="login-pass-err">Password is required.</span>
+        </div>
+
+        <a href="#" class="forgot-link" onclick="handleForgot(event)">Forgot password?</a>
+
+        <button type="submit" class="btn-submit" id="loginBtn">Log in →</button>
+        <div class="success-banner" id="login-success">✓ Login successful! Redirecting to dashboard...</div>
+
+      </form>
+
+      <div class="switch-row">
+        Don't have an account?&nbsp;<a href="signup.html" class="switch-link">Sign up</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>©2026 Osoft Integrated Resources Limited — KASUPDA Payment Portal</span>
+    <div class="footer-social">
+      <a href="#" class="social-btn" aria-label="Facebook">f</a>
+      <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+      <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+      <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Helpers ── */
+    function togglePassword(inputId, btn) {
+      var input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+        btn.setAttribute('aria-label', 'Hide password');
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁';
+        btn.setAttribute('aria-label', 'Show password');
+      }
+    }
+
+    function clearField(inputId) {
+      var input = document.getElementById(inputId);
+      input.value = '';
+      input.focus();
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function showError(inputId, errId, show) {
+      var input = document.getElementById(inputId);
+      var err   = document.getElementById(errId);
+      if (show) {
+        input.classList.add('error');
+        err.classList.add('visible');
+      } else {
+        input.classList.remove('error');
+        err.classList.remove('visible');
+      }
+    }
+
+    function clearErrors() {
+      ['login-email', 'login-pass'].forEach(function(id) {
+        document.getElementById(id).classList.remove('error');
+      });
+      ['login-email-err', 'login-pass-err'].forEach(function(id) {
+        document.getElementById(id).classList.remove('visible');
+      });
+    }
+
+    function handleForgot(e) {
+      e.preventDefault();
+      var email = document.getElementById('login-email').value.trim();
+      if (email && isValidEmail(email)) {
+        alert('Password reset link sent to: ' + email);
+      } else {
+        alert('Please enter your email address first, then click Forgot password.');
+        document.getElementById('login-email').focus();
+      }
+    }
+
+    /* ── Login form submission ── */
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearErrors();
+
+      var email = document.getElementById('login-email').value.trim();
+      var pass  = document.getElementById('login-pass').value;
+      var valid = true;
+
+      if (!email || !isValidEmail(email)) {
+        showError('login-email', 'login-email-err', true);
+        valid = false;
+      }
+      if (!pass) {
+        showError('login-pass', 'login-pass-err', true);
+        valid = false;
+      }
+
+      if (valid) {
+        var btn = document.getElementById('loginBtn');
+        btn.textContent = 'Logging in…';
+        btn.disabled = true;
+
+        var banner = document.getElementById('login-success');
+        banner.classList.add('visible');
+
+        /* Simulate async login — replace with real API call */
+        setTimeout(function() {
+          /* On success, redirect to your dashboard page */
+          /* window.location.href = 'dashboard.html'; */
+          btn.textContent = '✓ Logged In';
+          btn.style.background = '#1a7a6e';
+        }, 1800);
+      }
+    });
+
+    /* ── Clear errors on input ── */
+    document.getElementById('login-email').addEventListener('input', function() {
+      showError('login-email', 'login-email-err', false);
+    });
+    document.getElementById('login-pass').addEventListener('input', function() {
+      showError('login-pass', 'login-pass-err', false);
+    });
+  </script>
+
+</body>
+</html>
